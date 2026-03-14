@@ -1,0 +1,2 @@
+# coreinventory
+odoo hackathon
