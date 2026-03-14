@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Management - Inventory System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#245feb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 text-white">
+<span class="material-symbols-outlined block">inventory_2</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none tracking-tight">Inventory</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider mt-1">Management System</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-6">
+<div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Products</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span class="text-sm font-medium">Create / Update</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">package</span>
+<span class="text-sm font-medium">Stock Availability</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">sell</span>
+<span class="text-sm font-medium">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">refresh</span>
+<span class="text-sm font-medium">Reordering Rules</span>
+</a>
+</div>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Operations</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">call_received</span>
+<span class="text-sm font-medium">Receipts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">call_made</span>
+<span class="text-sm font-medium">Delivery Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">edit_square</span>
+<span class="text-sm font-medium">Inventory Adjustment</span>
+</a>
+</div>
+</div>
+<div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="text-sm font-medium">Move History</span>
+</a>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Settings</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">warehouse</span>
+<span class="text-sm font-medium">Warehouse</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-xl">location_on</span>
+<span class="text-sm font-medium">Locations</span>
+</a>
+</div>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<span class="text-xs uppercase">AC</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">Alex Chen</p>
+<p class="text-[10px] text-slate-500 truncate">Warehouse Admin</p>
+</div>
+</div>
+<div class="mt-3 flex flex-col gap-1">
+<a class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1.5" href="#">
+<span class="material-symbols-outlined text-lg">person</span>
+                        My Profile
+                    </a>
+<a class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors py-1.5" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+                        Logout
+                    </a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col overflow-hidden bg-background-light">
+<!-- Header Section -->
+<header class="flex items-center justify-between border-b border-slate-200 bg-white px-8 py-4 dark:border-slate-800 dark:bg-slate-900">
+<div class="flex flex-col">
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Stock</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400">Manage and monitor your current inventory levels.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="h-10 w-80 rounded-lg border-slate-200 bg-slate-50 pl-10 pr-4 text-sm focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800" placeholder="Search product, SKU, or serial code..." type="text"/>
+</div>
+<button class="flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90 transition-colors">
+                    Update Stock
+                </button>
+</div>
+</header>
+<!-- Main Body -->
+<div class="flex-1 overflow-auto p-8 space-y-6">
+<!-- Filter Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Warehouse:</span>
+<select class="h-9 rounded-lg border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+<option>All Warehouses</option>
+<option>Main Warehouse (W1)</option>
+<option>Downtown Storage (W2)</option>
+<option>East Distribution (W3)</option>
+</select>
+</div>
+<div class="h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Filter:</span>
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">filter_list</span>
+                            All Items
+                        </button>
+<button class="flex items-center gap-1.5 rounded-lg border border-red-100 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100 transition-colors">
+<span class="material-symbols-outlined text-base">warning</span>
+                            Low Stock Alert
+                        </button>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+<span class="material-symbols-outlined text-lg leading-none">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Table Section -->
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="@container">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="border-b border-slate-100 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/50">
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">Product / SKU</th>
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">Warehouse</th>
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">Per unit cost</th>
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100 text-center">On hand</th>
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100 text-center">Free to Use</th>
+<th class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded border border-slate-200 bg-slate-100 flex items-center justify-center dark:border-slate-700 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-400 text-lg">desk</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-slate-100">Desk</p>
+<p class="text-[10px] font-mono text-slate-500 uppercase">SKU: FURN-DSK-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Main Warehouse (W1)</span>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400">3000 Rs</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-100">50</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-primary/10 px-2.5 py-0.5 text-sm font-medium text-primary">45</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-medium">Edit</button>
+</td>
+</tr>
+<!-- Low Stock Alert Row -->
+<tr class="group transition-colors bg-red-50/30 hover:bg-red-50/50 dark:bg-red-900/10 dark:hover:bg-red-900/20">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded border border-red-100 bg-red-50 flex items-center justify-center dark:border-red-900/30 dark:bg-red-900/20">
+<span class="material-symbols-outlined text-red-500 text-lg">chair</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="font-medium text-slate-900 dark:text-slate-100">Office Chair</p>
+<span class="material-symbols-outlined text-red-500 text-base" title="Low stock alert">warning</span>
+</div>
+<p class="text-[10px] font-mono text-slate-500 uppercase">SKU: FURN-CHR-042</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Downtown Storage (W2)</span>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400">4500 Rs</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-red-100 px-2.5 py-0.5 text-sm font-bold text-red-700 dark:bg-red-900/40 dark:text-red-400">4</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-red-100/50 px-2.5 py-0.5 text-sm font-bold text-red-700 dark:bg-red-900/20 dark:text-red-400">2</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-medium">Edit</button>
+</td>
+</tr>
+<tr class="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded border border-slate-200 bg-slate-100 flex items-center justify-center dark:border-slate-700 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-400 text-lg">table_restaurant</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-slate-100">Table</p>
+<p class="text-[10px] font-mono text-slate-500 uppercase">SKU: FURN-TBL-009</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Main Warehouse (W1)</span>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400">3000 Rs</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-100">50</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center justify-center rounded-full bg-primary/10 px-2.5 py-0.5 text-sm font-medium text-primary">50</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-medium">Edit</button>
+</td>
+</tr>
+<tr class="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 text-slate-400" colspan="6">
+<div class="flex items-center gap-2 py-2">
+<span class="material-symbols-outlined text-base">info</span>
+<p class="text-xs">User must be able to update the stock from here. Search supports Product Names, SKUs, and internal tracking codes.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Summary Card -->
+<div class="grid grid-cols-1 gap-6 md:grid-cols-4">
+<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<p class="text-sm font-medium text-slate-500">Total SKU Types</p>
+<h3 class="mt-2 text-3xl font-bold text-slate-900 dark:text-white">124</h3>
+</div>
+<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<p class="text-sm font-medium text-slate-500">Total Items On Hand</p>
+<h3 class="mt-2 text-3xl font-bold text-slate-900 dark:text-white">2,840</h3>
+</div>
+<div class="rounded-xl border border-red-200 bg-red-50 p-5 shadow-sm dark:border-red-900/30 dark:bg-red-900/10">
+<p class="text-sm font-medium text-red-600">Low Stock Alerts</p>
+<h3 class="mt-2 text-3xl font-bold text-red-700 dark:text-red-500">12</h3>
+</div>
+<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<p class="text-sm font-medium text-slate-500">Inventory Value</p>
+<h3 class="mt-2 text-3xl font-bold text-slate-900 dark:text-white">₹8,52,000</h3>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

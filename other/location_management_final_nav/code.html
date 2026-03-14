@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Location Management - Inventory System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#245feb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 text-white">
+<span class="material-symbols-outlined block">inventory_2</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none tracking-tight">Inventory</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider mt-1">Management System</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-6">
+<div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Products</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span class="text-sm font-medium">Create / Update</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">package</span>
+<span class="text-sm font-medium">Stock Availability</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">sell</span>
+<span class="text-sm font-medium">Categories</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">refresh</span>
+<span class="text-sm font-medium">Reordering Rules</span>
+</div>
+</div>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Operations</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">call_received</span>
+<span class="text-sm font-medium">Receipts</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">call_made</span>
+<span class="text-sm font-medium">Delivery Orders</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">edit_square</span>
+<span class="text-sm font-medium">Inventory Adjustment</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="text-sm font-medium">Move History</span>
+</div>
+</div>
+<div>
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Settings</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl">warehouse</span>
+<span class="text-sm font-medium">Warehouse</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-sm font-semibold">Locations</span>
+</div>
+</div>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">AC</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">Alex Chen</p>
+<p class="text-[10px] text-slate-500 truncate">Warehouse Admin</p>
+</div>
+</div>
+<div class="mt-3 flex flex-col gap-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+<a class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1" href="#">
+<span class="material-symbols-outlined text-lg">person</span>
+                            My Profile
+                        </a>
+<a class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors py-1" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+                            Logout
+                        </a>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<header class="h-auto p-8 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Location Management</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                            Configure specific storage zones, aisles, or bins within your warehouses to optimize picking and storage paths.
+                        </p>
+</div>
+<div>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-primary/20 flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+                            Add Location
+                        </button>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm shadow-slate-200/50">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/30 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400">Location Name</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400">Short Code</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400">Warehouse</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400 text-center">Status</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium text-slate-900 dark:text-slate-100">Zone A-01</span>
+</div>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-slate-400 font-mono text-xs">ZA01</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        WH-Main
+                                    </span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right space-x-3">
+<button class="text-primary hover:text-primary/80 text-sm font-bold">Edit</button>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium text-slate-900 dark:text-slate-100">Aisle 12</span>
+</div>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-slate-400 font-mono text-xs">A12</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        WH-Secondary
+                                    </span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right space-x-3">
+<button class="text-primary hover:text-primary/80 text-sm font-bold">Edit</button>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<span class="font-medium text-slate-900 dark:text-slate-100">Bin 405</span>
+</div>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-slate-400 font-mono text-xs">B405</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        WH-Main
+                                    </span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                        Inactive
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right space-x-3">
+<button class="text-primary hover:text-primary/80 text-sm font-bold">Edit</button>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium text-slate-900 dark:text-slate-100">Zone B-03</span>
+</div>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-slate-400 font-mono text-xs">ZB03</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        WH-Main
+                                    </span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right space-x-3">
+<button class="text-primary hover:text-primary/80 text-sm font-bold">Edit</button>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Total Locations</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">location_on</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black text-slate-900 dark:text-slate-100">124</p>
+<p class="text-emerald-500 text-xs font-bold flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                +5%
+                            </p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Active Zones</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">grid_view</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black text-slate-900 dark:text-slate-100">86</p>
+<p class="text-rose-500 text-xs font-bold flex items-center">
+<span class="material-symbols-outlined text-xs">trending_down</span>
+                                -2%
+                            </p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Full Capacity %</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">inventory</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black text-slate-900 dark:text-slate-100">72%</p>
+<p class="text-emerald-500 text-xs font-bold flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                +12%
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

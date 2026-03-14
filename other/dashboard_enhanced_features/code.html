@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#245feb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined block">inventory_2</span>
+</div>
+<div>
+<h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Inventory</h2>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-tight">Management System</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined text-[20px] fill-1">dashboard</span>
+                    Dashboard
+                </a>
+<div class="pt-6 pb-2">
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Products</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    Create / Update
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory</span>
+                    Stock Availability
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+                    Categories
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                    Reordering Rules
+                </a>
+<div class="pt-6 pb-2">
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Operations</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">south_west</span>
+                    Receipts
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">north_east</span>
+                    Delivery Orders
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+                    Inventory Adjustment
+                </a>
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                        Move History
+                    </a>
+</div>
+<div class="pt-6 pb-2">
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Settings</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+                    Warehouse
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+                    Locations
+                </a>
+</nav>
+<div class="p-4 border-t border-slate-100 dark:border-slate-800">
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary font-bold text-sm">
+                            AC
+                        </div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate text-slate-900 dark:text-white">Alex Chen</p>
+<p class="text-[10px] text-slate-400 font-medium truncate">Warehouse Admin</p>
+</div>
+</div>
+<div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-primary text-xs font-semibold py-1" href="#">
+<span class="material-symbols-outlined text-sm">person</span>
+                            My Profile
+                        </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-red-500 text-xs font-semibold py-1" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+                            Logout
+                        </a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-8 flex items-center justify-between z-10">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary" placeholder="Quick search SKU, batch, or serial number..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:border-slate-800 mx-2"></div>
+<div class="relative">
+<select class="appearance-none bg-slate-50 dark:bg-slate-800 border-none rounded-lg py-1.5 pl-3 pr-8 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-primary cursor-pointer">
+<option>All Warehouses (Global)</option>
+<option>Main Warehouse</option>
+<option>Secondary Hub</option>
+<option>East Wing Logistics</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Top Section -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Inventory Dashboard</h1>
+<p class="text-slate-500 text-sm mt-1">Aggregated data across all locations.</p>
+</div>
+<!-- Critical Low Stock Alert Card -->
+<div class="flex-1 max-w-md bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-red-100 dark:bg-red-900/40 text-red-600 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined fill-1">warning</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-red-900 dark:text-red-200">Low Stock Alert</h4>
+<p class="text-xs text-red-700 dark:text-red-400">18 items are below the safety threshold and require reordering.</p>
+</div>
+<button class="text-xs font-bold text-red-600 hover:underline">Review All</button>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90">
+<span class="material-symbols-outlined text-sm">add_box</span>
+                            Create Receipt
+                        </button>
+<button class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/20">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+                            Create Delivery
+                        </button>
+</div>
+</div>
+<!-- KPI Cards (Reflecting Aggregate Data) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Global</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Products</p>
+<p class="text-2xl font-bold mt-1 tracking-tight">2,482</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-red-200 dark:border-red-900/30 shadow-sm ring-2 ring-red-500/10">
+<div class="flex items-center justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined">report</span>
+</div>
+<span class="text-xs font-medium text-red-500 bg-red-50 dark:bg-red-500/10 px-2 py-0.5 rounded-full">+4 new</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Low Stock Items</p>
+<p class="text-2xl font-bold mt-1 tracking-tight text-red-600">18</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">download</span>
+</div>
+<span class="text-xs font-medium text-slate-400 px-2 py-0.5">8 today</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Pending Receipts</p>
+<p class="text-2xl font-bold mt-1 tracking-tight">42</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">upload</span>
+</div>
+<span class="text-xs font-medium text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">-2.4%</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Pending Deliveries</p>
+<p class="text-2xl font-bold mt-1 tracking-tight">15</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">sync_alt</span>
+</div>
+<span class="text-xs font-medium text-slate-400 px-2 py-0.5">7 Active</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Inter-Whse Transfers</p>
+<p class="text-2xl font-bold mt-1 tracking-tight">7</p>
+</div>
+</div>
+<!-- Smart Filter Bar -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Smart Filters</h3>
+<div class="flex gap-2">
+<button class="text-xs font-semibold text-primary hover:bg-primary/5 px-2 py-1 rounded">Clear All</button>
+</div>
+</div>
+<div class="flex flex-wrap items-end gap-4">
+<div class="flex flex-col gap-1.5 min-w-[180px]">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Target Warehouse</label>
+<select class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary py-1.5 pl-3 pr-8">
+<option>All Locations</option>
+<option>Main Hub</option>
+<option>Secondary Hub</option>
+<option>Third-Party Log.</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[180px]">
+<label class="text-[10px] font-bold text-slate-400 uppercase">Document Class</label>
+<select class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary py-1.5 pl-3 pr-8">
+<option>All Documents</option>
+<option>Incoming (PO/Return)</option>
+<option>Outgoing (SO/Gift)</option>
+<option>Internal Movement</option>
+</select>
+</div>
+<!-- Quick Tags / Smart Filters -->
+<div class="flex-1 flex flex-wrap items-center gap-2 pb-1">
+<button class="px-3 py-1.5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-800 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">warning</span> Low Stock
+                            </button>
+<button class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 hover:bg-slate-100">
+<span class="material-symbols-outlined text-sm">schedule</span> Incoming Today
+                            </button>
+<button class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 hover:bg-slate-100">
+<span class="material-symbols-outlined text-sm">bolt</span> Expedited
+                            </button>
+<button class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 hover:bg-slate-100">
+<span class="material-symbols-outlined text-sm">error_outline</span> Overdue
+                            </button>
+</div>
+<div class="flex items-center gap-2 self-end">
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined">filter_alt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Operations Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h3 class="font-bold text-slate-900 dark:text-white">Recent Operations</h3>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 uppercase">Live Update</span>
+</div>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View all moves</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-semibold uppercase text-xs">
+<tr>
+<th class="px-6 py-4">Ref #</th>
+<th class="px-6 py-4">Product / SKU</th>
+<th class="px-6 py-4">Quantity</th>
+<th class="px-6 py-4">Warehouse &amp; Zone</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Last Update</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-medium">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-lg">download</span>
+                                            WH/IN/00124
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-medium">Workstation Pro M2</span>
+<span class="text-[11px] font-mono text-slate-400">SKU: WKP-M2-SLV</span>
+</div>
+</td>
+<td class="px-6 py-4">25 Units</td>
+<td class="px-6 py-4">
+<div class="flex flex-col text-xs">
+<span class="font-semibold text-slate-700 dark:text-slate-300">Main Hub</span>
+<span class="text-slate-400">Zone A-02</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 border border-emerald-200 dark:border-emerald-800">Done</span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">2 mins ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-medium">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">upload</span>
+                                            WH/OUT/00482
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-medium">Mechanical Keyboard X</span>
+<span class="text-[11px] font-mono text-slate-400">SKU: MKX-BRW-01</span>
+</div>
+</td>
+<td class="px-6 py-4">120 Units</td>
+<td class="px-6 py-4">
+<div class="flex flex-col text-xs">
+<span class="font-semibold text-slate-700 dark:text-slate-300">Secondary</span>
+<span class="text-slate-400">Dispatch-01</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase bg-blue-100 dark:bg-blue-900/30 text-blue-600 border border-blue-200 dark:border-blue-800">Ready</span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">15 mins ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-medium">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg">sync_alt</span>
+                                            WH/INT/00015
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-medium">4K Monitor 32"</span>
+<span class="text-[11px] font-mono text-slate-400">SKU: MON-4K-32</span>
+</div>
+</td>
+<td class="px-6 py-4">10 Units</td>
+<td class="px-6 py-4">
+<div class="flex flex-col text-xs">
+<span class="font-semibold text-slate-700 dark:text-slate-300">Main → Sec</span>
+<span class="text-slate-400">A-04 to B-01</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-900/30 text-amber-600 border border-amber-200 dark:border-amber-800">Waiting</span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">1 hour ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-medium">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-purple-500 text-lg">rule</span>
+                                            ADJ/2023/042
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-medium text-red-600">Office Chair Elite (Low Stock)</span>
+<span class="text-[11px] font-mono text-slate-400">SKU: FUR-CH-99</span>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-red-600">-2 Units</td>
+<td class="px-6 py-4">
+<div class="flex flex-col text-xs">
+<span class="font-semibold text-slate-700 dark:text-slate-300">Main Hub</span>
+<span class="text-slate-400">Storage-C</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Draft</span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">Yesterday</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500">Showing 1 to 4 of 124 results</p>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="p-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar (Mobile Responsive) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8">
+<div class="p-6 bg-primary/5 rounded-xl border border-primary/20 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900 dark:text-white">Smart Inventory Adjustment</h4>
+<p class="text-sm text-slate-500">Reconcile 12 detected stock discrepancies across 3 warehouses.</p>
+</div>
+<button class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">Start Sync</button>
+</div>
+<div class="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined">data_exploration</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900 dark:text-white">Warehouse Insights</h4>
+<p class="text-sm text-slate-500">Analyze throughput and efficiency by location.</p>
+</div>
+<button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700">Open Analytics</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

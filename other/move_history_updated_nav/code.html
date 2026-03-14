@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Move History - Inventory Management System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#245feb",
+                "background-light": "#f6f6f8",
+                "background-dark": "#111621",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<!-- Top branding section -->
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined font-fill">inventory_2</span>
+</div>
+<div>
+<h1 class="text-[15px] font-bold leading-tight">Inventory</h1>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Management System</p>
+</div>
+</div>
+<nav class="flex-1 px-4 overflow-y-auto space-y-1 py-4">
+<!-- Dashboard -->
+<div class="mb-6">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">grid_view</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+</div>
+<!-- Products section -->
+<div class="mb-6">
+<h3 class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Products</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="text-sm font-medium">Create / Update</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory</span>
+<span class="text-sm font-medium">Stock Availability</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+<span class="text-sm font-medium">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span class="text-sm font-medium">Reordering Rules</span>
+</a>
+</div>
+</div>
+<!-- Operations section -->
+<div class="mb-6">
+<h3 class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Operations</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">south_west</span>
+<span class="text-sm font-medium">Receipts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">north_east</span>
+<span class="text-sm font-medium">Delivery Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span class="text-sm font-medium">Inventory Adjustment</span>
+</a>
+</div>
+</div>
+<!-- Move History (Active) -->
+<div class="mb-6">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">history</span>
+<span class="text-sm font-bold">Move History</span>
+</a>
+</div>
+<!-- Settings section -->
+<div class="mb-6">
+<h3 class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Settings</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span class="text-sm font-medium">Warehouse</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span class="text-sm font-medium">Locations</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Bottom profile section -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 m-4 bg-slate-50/50 dark:bg-slate-900/50 rounded-xl">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">AC</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-bold truncate">Alex Chen</span>
+<span class="text-[10px] text-slate-500 uppercase font-semibold truncate">Warehouse Admin</span>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-2 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">person</span>
+                    My Profile
+                </a>
+<a class="flex items-center gap-3 px-2 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 shrink-0"><div class="flex items-center gap-6 flex-1">
+<h2 class="text-xl font-bold tracking-tight shrink-0">Move History</h2>
+<div class="flex items-center gap-4 flex-1">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-500" placeholder="Search reference, contact or location..." type="text"/>
+</div>
+<div class="flex items-center border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shrink-0">
+<button class="p-2 flex items-center justify-center bg-primary/10 text-primary" title="List View">
+<span class="material-symbols-outlined text-[20px]">view_list</span>
+</button>
+<div class="w-px h-4 bg-slate-200 dark:bg-slate-800"></div>
+<button class="p-2 flex items-center justify-center text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Kanban View">
+<span class="material-symbols-outlined text-[20px]">view_kanban</span>
+</button>
+</div>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">add</span>
+    New Move
+</button></header>
+<!-- Content Body -->
+<div class="flex-1 overflow-auto p-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Reference</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Contact</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">From</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">To</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Quantity</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-primary">WH/MOVE/00124</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-24</td>
+<td class="px-6 py-4 text-sm font-medium">Supplier A</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Incoming Dock</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone A - Rack 2</td>
+<td class="px-6 py-4 text-sm font-medium">500 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                        Ready
+                                    </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-primary">WH/MOVE/00125</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-24</td>
+<td class="px-6 py-4 text-sm font-medium">Customer B</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone B - Rack 1</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Delivery Bay</td>
+<td class="px-6 py-4 text-sm font-medium">120 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary dark:bg-primary/20 dark:text-blue-400">
+                                        In Progress
+                                    </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-primary">WH/MOVE/00126</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-23</td>
+<td class="px-6 py-4 text-sm font-medium">Supplier C</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Incoming Dock</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone C - Rack 5</td>
+<td class="px-6 py-4 text-sm font-medium">1,000 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                        Completed
+                                    </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-primary">WH/MOVE/00127</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-23</td>
+<td class="px-6 py-4 text-sm font-medium">Internal</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone A - Rack 2</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone B - Rack 3</td>
+<td class="px-6 py-4 text-sm font-medium">50 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">
+                                        Waiting
+                                    </span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-primary">WH/MOVE/00128</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-22</td>
+<td class="px-6 py-4 text-sm font-medium">Supplier A</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Incoming Dock</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Zone A - Rack 1</td>
+<td class="px-6 py-4 text-sm font-medium">300 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                        Ready
+                                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-sm text-slate-500">
+                        Showing <span class="font-medium text-slate-900 dark:text-slate-100">1</span> to <span class="font-medium text-slate-900 dark:text-slate-100">5</span> of <span class="font-medium text-slate-900 dark:text-slate-100">124</span> moves
+                    </p>
+<div class="flex items-center gap-2">
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded bg-primary text-white font-bold text-xs">1</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-primary transition-colors text-xs font-medium">2</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-primary transition-colors text-xs font-medium">3</button>
+<span class="text-slate-400 text-xs px-1">...</span>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-primary transition-colors text-xs font-medium">25</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
